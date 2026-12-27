@@ -876,8 +876,37 @@ require('lazy').setup {
 
   { -- Highlight, edit, and navigate code
     'nvim-treesitter/nvim-treesitter',
+    branch = 'main', -- `master` is frozen and does not support Neovim 0.12
     lazy = false,
     build = ':TSUpdate',
+    config = function()
+      require('nvim-treesitter').install {
+        'bash',
+        'bibtex',
+        'c',
+        'cmake',
+        'comment',
+        'cpp',
+        'html',
+        'json',
+        'latex',
+        'lua',
+        'markdown',
+        'markdown_inline',
+        'python',
+        'toml',
+        'vim',
+        'vimdoc',
+        'yaml',
+      }
+
+      -- Start treesitter highlighting wherever a parser is available
+      vim.api.nvim_create_autocmd('FileType', {
+        callback = function(args)
+          pcall(vim.treesitter.start, args.buf)
+        end,
+      })
+    end,
   },
 
   -- { -- Highlight, edit, and navigate code
